@@ -24,7 +24,14 @@ graphic/
 ├── .gitignore
 ├── .python-version
 │
-└── [Lab activity folders and Python files]
+└── src/
+    └── graphic/
+        ├── Week1/
+        │   ├── README.md
+        │   ├── week1.py
+        │   └── week 1 .png
+        │
+        └── [Other lab activity folders]
 ```
 
 ## Installation and Setup
@@ -61,15 +68,21 @@ Replace `filename.py` with the actual Python file you want to execute.
 
 ## Laboratory Activities
 
-This section will contain links to all Computer Graphics laboratory experiments.
+This section contains links to the Computer Graphics laboratory experiments and their implementation details.
 
-| Lab No. | Activity | Description |
-|---|---|---|
-| 1 | To be added | To be added |
-| 2 | To be added | To be added |
-| 3 | To be added | To be added |
-| 4 | To be added | To be added |
-| 5 | To be added | To be added |
+| Lab No. | Activity | Description | Status |
+|---|---|---|---|
+| 1 | [Name Drawing Using GL_POLYGON](src/graphic/Week1/README.md) | Drawing the name PRAYASH using rectangles and quadrilaterals with OpenGL. | Completed |
+| 2 | To be added | To be updated. | Pending |
+| 3 | To be added | To be updated. | Pending |
+| 4 | To be added | To be updated. | Pending |
+| 5 | To be added | To be updated. | Pending |
+
+## Week 1 – Program Output
+
+The first laboratory activity demonstrates drawing the name **PRAYASH** using the `GL_POLYGON` primitive in OpenGL.
+
+For the complete explanation, source code, and output screenshot, visit the [Week 1 README](src/graphic/Week1/README.md).
 
 ## Learning Objectives
 
