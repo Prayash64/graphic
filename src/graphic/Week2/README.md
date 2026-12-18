@@ -91,24 +91,57 @@ uv run src\graphic\Week2\Question5\question5.py
 ```
 ## Week 2 – Program Output
 
-The second laboratory activity implements classical rasterization algorithms and data visualizations directly inside OpenGL's **normalized device coordinate (NDC) system** (`[-1.0, 1.0]`) without altering the projection matrix.
+The second laboratory activity focuses on implementing classical rasterization algorithms and graphical data visualization techniques using Python and OpenGL. All algorithms are implemented directly within OpenGL's **Normalized Device Coordinate (NDC) system**, ranging from `-1.0` to `1.0`, without modifying the default projection matrix.
 
-For complete algorithms, equations, source code, and conclusions, visit the [Week 2 README](src/graphic/Week2/README.md).
+This laboratory consists of five practical exercises, covering line drawing, circle generation, histogram construction, and pie chart visualization.
+
+For detailed explanations, mathematical equations, algorithms, source code, and conclusions, visit the [Week 2 README](src/graphic/Week2/README.md).
 
 ### Question 1: DDA Line Drawing Algorithm
+
+Implements the Digital Differential Analyzer (DDA) algorithm to draw a straight line by calculating intermediate points between two endpoints.
+
 ![DDA Line Drawing Algorithm Output](src/graphic/Week2/Question1/output.png)
 
+[View Source Code](src/graphic/Week2/Question1/question1.py) | [View Documentation](src/graphic/Week2/Question1/README.md)
+
 ### Question 2: Bresenham's Line Drawing Algorithm
-![Bresenham Line Drawing Algorithm Output](src/graphic/Week2/Question2/output.png)
+
+Implements Bresenham's Line Drawing Algorithm using integer-based calculations to determine the pixels required to generate a straight line efficiently.
+
+![Bresenham's Line Drawing Algorithm Output](src/graphic/Week2/Question2/output.png)
+
+[View Source Code](src/graphic/Week2/Question2/question2.py) | [View Documentation](src/graphic/Week2/Question2/README.md)
 
 ### Question 3: Midpoint Circle Drawing Algorithm
+
+Implements the Midpoint Circle Drawing Algorithm to generate a circle using an efficient decision parameter and eight-way symmetry.
+
 ![Midpoint Circle Drawing Algorithm Output](src/graphic/Week2/Question3/output.png)
 
-### Question 4: Histogram using Bresenham's Line Algorithm
-![Histogram using Bresenham's Line Algorithm Output](src/graphic/Week2/Question4/output.png)
+[View Source Code](src/graphic/Week2/Question3/question3.py) | [View Documentation](src/graphic/Week2/Question3/README.md)
 
-### Question 5: Pie Chart using OpenGL
-![Pie Chart using OpenGL Output](src/graphic/Week2/Question5/output.png)
+### Question 4: Histogram Using Bresenham's Line Algorithm
+
+Demonstrates histogram construction using Bresenham's Line Algorithm to draw the individual bars and represent data values graphically.
+
+![Histogram Using Bresenham's Line Algorithm Output](src/graphic/Week2/Question4/output.png)
+
+[View Source Code](src/graphic/Week2/Question4/question4.py) | [View Documentation](src/graphic/Week2/Question4/README.md)
+
+### Question 5: Pie Chart Using OpenGL
+
+Demonstrates graphical data representation through a pie chart, dividing a circle into proportional sectors using OpenGL.
+
+![Pie Chart Using OpenGL Output](src/graphic/Week2/Question5/output.png)
+
+[View Source Code](src/graphic/Week2/Question5/question5.py) | [View Documentation](src/graphic/Week2/Question5/README.md)
+
+### Summary
+
+All five exercises were successfully implemented using Python and OpenGL. The practical activities demonstrate the fundamental concepts of rasterization, geometric drawing algorithms, and graphical data representation.
+
+Each question includes its Python source code, output screenshot, and a separate README file containing the implementation details.
 
 ## Overall Conclusion
 
