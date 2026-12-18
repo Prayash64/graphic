@@ -69,7 +69,7 @@ Given two normalized endpoints $(x_1, y_1)$ and $(x_2, y_2)$ in $[-1.0, 1.0]$ an
 From this directory, run:
 
 ```powershell
-uv run python question2.py
+uv run src\graphic\Week2\Question2\question2.py
 ```
 
 ## Conclusion

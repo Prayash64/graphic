@@ -58,7 +58,7 @@ Given a normalized center $(x_c^{\text{norm}}, y_c^{\text{norm}})$, normalized r
 From this directory, run:
 
 ```powershell
-uv run python question3.py
+uv run src\graphic\Week2\Question3\question3.py
 ```
 ## Conclusion
 

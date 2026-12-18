@@ -58,6 +58,38 @@ week2/
 │   └── README.md
 └── README.md
 ```
+## Summary Table
+
+| # | Folder | Topic | Script | Core Technique | Test Cases / Dataset |
+|---|--------|-------|--------|----------------|----------------------|
+| 1 | [`question1/`](./question1/) | [DDA Line Drawing Algorithm](./question1/README.md) | `question1.py` | Floating-point normalized stepping | 4 lines (gentle, steep, horizontal, vertical) |
+| 2 | [`question2/`](./question2/) | [Bresenham's Line Drawing Algorithm](./question2/README.md) | `question2.py` | Integer decision parameter in pixel space | 6 lines covering all slopes & directions |
+| 3 | [`question3/`](./question3/) | [Midpoint Circle Drawing Algorithm](./question3/README.md) | `question3.py` | Integer midpoint test + 8-way symmetry | 4 circles (concentric & off-center) |
+| 4 | [`question4/`](./question4/) | [Histogram using Bresenham's Line Algorithm](./question4/README.md) | `question4.py` | Axes, ticks, & bars built strictly with BLA | `data = [15, 42, 28, 60, 35, 75, 50, 20]` |
+| 5 | [`question5/`](./question5/) | [Pie Chart using OpenGL](./question5/README.md) | `question5.py` | Aspect-corrected `GL_TRIANGLE_FAN` + `GL_LINE_LOOP` | `data = [30, 20, 15, 25, 10]` |
+
+## Requirements
+
+- Python 3.x
+- `glfw`
+- `PyOpenGL`
+
+## How to Run
+
+From the `Week2/` directory, run any question script using:
+
+## How to Run
+
+From the repository root (`graphic/`), run any question script using `uv`:
+
+```powershell
+uv run src\graphic\Week2\Question1\question1.py
+uv run src\graphic\Week2\Question2\question2.py
+uv run src\graphic\Week2\Question3\question3.py
+uv run src\graphic\Week2\Question4\question4.py
+uv run src\graphic\Week2\Question5\question5.py
+```
+
 ## Overall Conclusion
 
 Week 2 successfully demonstrated how foundational computer graphics rasterization algorithms and data visualization techniques operate directly within OpenGL's **normalized device coordinate (NDC) system** (`[-1.0, 1.0]`) without altering the projection matrix. Comparing the floating-point **DDA line algorithm** against integer-based **Bresenham's line** and **Midpoint circle** algorithms highlighted the efficiency, precision, and symmetry advantages of integer decision parameters and 8-way symmetry. Constructing the **histogram** entirely out of Bresenham line segments proved how low-level rasterization primitives compose into higher-level charts, while the **pie chart** illustrated how aspect-ratio correction and trigonometric parameterization with `GL_TRIANGLE_FAN` and `GL_LINE_LOOP` produce geometrically accurate, visually clear graphics on non-square viewports.

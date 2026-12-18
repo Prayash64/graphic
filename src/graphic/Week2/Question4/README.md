@@ -69,7 +69,7 @@ Given a list of non-negative values `data` of length $N$:
 From this directory, run:
 
 ```powershell
-uv run python question4.py
+uv run src\graphic\Week2\Question4\question4.py
 ```
 ## Conclusion
 

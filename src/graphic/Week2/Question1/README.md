@@ -56,7 +56,7 @@ Given two normalized endpoints $(x_1, y_1)$ and $(x_2, y_2)$ in $[-1.0, 1.0]$, a
 
 From this directory:
 ```powershell
-uv run python question1.py
+uv run src\graphic\Week2\Question1\question1.py
 ```
 
 ## Conclusion

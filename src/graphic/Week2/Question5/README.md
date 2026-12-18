@@ -68,7 +68,7 @@ Given a list of non-negative values `data`, a list of RGB `colors`, `radius` ($0
 From this directory, run:
 
 ```powershell
-uv run python question5.py
+uv run src\graphic\Week2\Question5\question5.py
 ```
 ## Conclusion
 
