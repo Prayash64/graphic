@@ -98,7 +98,7 @@ For Week 2, use the corresponding commands:
 uv run python src/graphic/Week2/Question1/question1.py
 uv run python src/graphic/Week2/Question2/question2.py
 uv run python src/graphic/Week2/Question3/question3.py
-uv run python src/graphic/Week2/Question4/bicycle.py
+uv run python src/graphic/Week2/Question4/question4.py
 ```
 
 ## Laboratory Activities
