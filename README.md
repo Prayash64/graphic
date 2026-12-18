@@ -73,7 +73,7 @@ This section contains links to the Computer Graphics laboratory experiments and 
 | Lab No. | Activity | Description | Status |
 |---|---|---|---|
 | 1 | [Name Drawing Using GL_POLYGON](src/graphic/Week1/README.md) | Drawing the name PRAYASH using rectangles and quadrilaterals with OpenGL. | Completed |
-| 2 | To be added | To be updated. | Pending |
+| 2 | Rasterization Algorithms & Data Visualization | Normalized-coordinate implementations of DDA, Bresenham's line, Midpoint circle, Histogram (BLA), and Pie Chart in OpenGL. | Completed |
 | 3 | To be added | To be updated. | Pending |
 | 4 | To be added | To be updated. | Pending |
 | 5 | To be added | To be updated. | Pending |

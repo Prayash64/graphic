@@ -51,11 +51,13 @@ Given two normalized endpoints $(x_1, y_1)$ and $(x_2, y_2)$ in $[-1.0, 1.0]$, a
 - `glfw`
 - `PyOpenGL`
 
+
 ## How to Run
 
 From this directory:
 ```powershell
 uv run python question1.py
+```
 
 ## Conclusion
 The Digital Differential Analyzer (DDA) line drawing algorithm was successfully implemented in a normalized device coordinate (NDC) system (`[-1.0, 1.0]`) using Python, **GLFW**, and **PyOpenGL**. By scaling the normalized deltas against the viewport dimensions (`width / 2` and `height / 2`), the algorithm generates continuous, gap-free lines across all slope cases—gentle, steep, horizontal, and vertical—while working directly in OpenGL's default coordinate space without modifying the projection matrix. This demonstrates how classical rasterization algorithms can be adapted from discrete pixel space to modern normalized rendering pipelines, though it also highlights DDA's reliance on floating-point arithmetic compared to integer-only methods like Bresenham's algorithm.

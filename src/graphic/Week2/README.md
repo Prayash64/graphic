@@ -1,0 +1,63 @@
+# Week 2: Rasterization Algorithms & Data Visualization in OpenGL
+
+A complete collection of five Python implementations exploring classical computer graphics rasterization algorithms and data visualization inside OpenGL's **normalized device coordinate (NDC) system** (`[-1.0, 1.0]`) using **GLFW** and **PyOpenGL**.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Summary Table](#summary-table)
+- [Project Structure](#project-structure)
+- [Requirements](#requirements)
+- [How to Run](#how-to-run)
+- [Question 1: Digital Differential Analyzer (DDA) Line Drawing Algorithm](#question-1-digital-differential-analyzer-dda-line-drawing-algorithm)
+- [Question 2: Bresenham's Line Drawing Algorithm](#question-2-bresenhams-line-drawing-algorithm)
+- [Question 3: Midpoint Circle Drawing Algorithm](#question-3-midpoint-circle-drawing-algorithm)
+- [Question 4: Histogram using Bresenham's Line Algorithm](#question-4-histogram-using-bresenhams-line-algorithm)
+- [Question 5: Pie Chart using OpenGL](#question-5-pie-chart-using-opengl)
+- [Overall Conclusion](#overall-conclusion)
+
+---
+
+## Overview
+
+In OpenGL's default normalized coordinate space, the window spans from `(-1.0, -1.0)` at the bottom-left to `(1.0, 1.0)` at the top-right. Across all five exercises, classical rasterization algorithms and charts are adapted to run directly in NDC space on an `800 × 600` window without modifying the projection matrix.
+
+## Summary Table
+
+| # | Topic | Script | Core Technique | Test Cases / Dataset |
+|---|-------|--------|----------------|----------------------|
+| 1 | DDA Line Drawing | `question1.py` | Floating-point normalized stepping | 4 lines (gentle, steep, horizontal, vertical) |
+| 2 | Bresenham's Line | `question2.py` | Integer decision parameter in pixel space | 6 lines covering all slopes & directions |
+| 3 | Midpoint Circle | `question3.py` | Integer midpoint test + 8-way symmetry | 4 circles (concentric & off-center) |
+| 4 | Histogram (BLA) | `question4.py` | Axes, ticks, & bars built strictly with BLA | `data = [15, 42, 28, 60, 35, 75, 50, 20]` |
+| 5 | Pie Chart | `question5.py` | Aspect-corrected `GL_TRIANGLE_FAN` + `GL_LINE_LOOP` | `data = [30, 20, 15, 25, 10]` |
+
+## Project Structure
+
+```text
+week2/
+├── question1/
+│   ├── question1.py
+│   ├── output.png
+│   └── README.md
+├── question2/
+│   ├── question2.py
+│   ├── output.png
+│   └── README.md
+├── question3/
+│   ├── question3.py
+│   ├── output.png
+│   └── README.md
+├── question4/
+│   ├── question4.py
+│   ├── output.png
+│   └── README.md
+├── question5/
+│   ├── question5.py
+│   ├── output.png
+│   └── README.md
+└── README.md
+```
+## Overall Conclusion
+
+Week 2 successfully demonstrated how foundational computer graphics rasterization algorithms and data visualization techniques operate directly within OpenGL's **normalized device coordinate (NDC) system** (`[-1.0, 1.0]`) without altering the projection matrix. Comparing the floating-point **DDA line algorithm** against integer-based **Bresenham's line** and **Midpoint circle** algorithms highlighted the efficiency, precision, and symmetry advantages of integer decision parameters and 8-way symmetry. Constructing the **histogram** entirely out of Bresenham line segments proved how low-level rasterization primitives compose into higher-level charts, while the **pie chart** illustrated how aspect-ratio correction and trigonometric parameterization with `GL_TRIANGLE_FAN` and `GL_LINE_LOOP` produce geometrically accurate, visually clear graphics on non-square viewports.
