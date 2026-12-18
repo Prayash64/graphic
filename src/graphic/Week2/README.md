@@ -89,6 +89,26 @@ uv run src\graphic\Week2\Question3\question3.py
 uv run src\graphic\Week2\Question4\question4.py
 uv run src\graphic\Week2\Question5\question5.py
 ```
+## Week 2 – Program Output
+
+The second laboratory activity implements classical rasterization algorithms and data visualizations directly inside OpenGL's **normalized device coordinate (NDC) system** (`[-1.0, 1.0]`) without altering the projection matrix.
+
+For complete algorithms, equations, source code, and conclusions, visit the [Week 2 README](src/graphic/Week2/README.md).
+
+### Question 1: DDA Line Drawing Algorithm
+![DDA Line Drawing Algorithm Output](src/graphic/Week2/Question1/output.png)
+
+### Question 2: Bresenham's Line Drawing Algorithm
+![Bresenham Line Drawing Algorithm Output](src/graphic/Week2/Question2/output.png)
+
+### Question 3: Midpoint Circle Drawing Algorithm
+![Midpoint Circle Drawing Algorithm Output](src/graphic/Week2/Question3/output.png)
+
+### Question 4: Histogram using Bresenham's Line Algorithm
+![Histogram using Bresenham's Line Algorithm Output](src/graphic/Week2/Question4/output.png)
+
+### Question 5: Pie Chart using OpenGL
+![Pie Chart using OpenGL Output](src/graphic/Week2/Question5/output.png)
 
 ## Overall Conclusion
 
