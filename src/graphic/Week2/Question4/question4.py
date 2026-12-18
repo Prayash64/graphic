@@ -1,141 +1,194 @@
-import glfw
-from OpenGL.GL import (
-    glClear,
-    glClearColor,
-    glColor3f,
-    glBegin,
-    glEnd,
-    glVertex2f,
-    glPointSize,
-    GL_COLOR_BUFFER_BIT,
-    GL_POINTS,
-)
 
-WIDTH, HEIGHT = 800, 600
+import sys
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+WIDTH = 900
+HEIGHT = 600
+def plot_pixel(x, y):
+    glVertex2i(int(x), int(y))
 
+def bresenham_line(x1, y1, x2, y2):
 
-def norm_to_pixel(x, y, width=WIDTH, height=HEIGHT):
-    """Converts normalized coordinates [-1.0, 1.0] to integer pixel coordinates."""
-    px = round((x + 1.0) * 0.5 * (width - 1))
-    py = round((y + 1.0) * 0.5 * (height - 1))
-    return px, py
+    dx = abs(x2 - x1)
+    dy = abs(y2 - y1)
 
+    sx = 1 if x1 < x2 else -1
+    sy = 1 if y1 < y2 else -1
 
-def pixel_to_norm(px, py, width=WIDTH, height=HEIGHT):
-    """Converts integer pixel coordinates back to normalized coordinates [-1.0, 1.0]."""
-    x = (2.0 * px / (width - 1)) - 1.0
-    y = (2.0 * py / (height - 1)) - 1.0
-    return x, y
-
-
-def draw_line_bla(x1, y1, x2, y2, width=WIDTH, height=HEIGHT):
-    """
-    Draws a line between normalized coordinates (x1, y1) and (x2, y2)
-    using Bresenham's Line Algorithm (handles both |m| < 1 and |m| >= 1).
-    """
-    px1, py1 = norm_to_pixel(x1, y1, width, height)
-    px2, py2 = norm_to_pixel(x2, y2, width, height)
-
-    dx = abs(px2 - px1)
-    dy = abs(py2 - py1)
-    sx = 1 if px2 >= px1 else -1
-    sy = 1 if py2 >= py1 else -1
-
-    x, y = px1, py1
+    err = dx - dy
 
     glBegin(GL_POINTS)
-    if dx >= dy:
-        p = 2 * dy - dx
-        for _ in range(dx + 1):
-            nx, ny = pixel_to_norm(x, y, width, height)
-            glVertex2f(nx, ny)
-            if p >= 0:
-                y += sy
-                p += 2 * (dy - dx)
-            else:
-                p += 2 * dy
-            x += sx
-    else:
-        p = 2 * dx - dy
-        for _ in range(dy + 1):
-            nx, ny = pixel_to_norm(x, y, width, height)
-            glVertex2f(nx, ny)
-            if p >= 0:
-                x += sx
-                p += 2 * (dx - dy)
-            else:
-                p += 2 * dx
-            y += sy
+
+    while True:
+        plot_pixel(x1, y1)
+
+        if x1 == x2 and y1 == y2:
+            break
+
+        e2 = 2 * err
+
+        if e2 > -dy:
+            err -= dy
+            x1 += sx
+
+        if e2 < dx:
+            err += dx
+            y1 += sy
+
     glEnd()
 
+def dda_line(x1, y1, x2, y2):
 
-def draw_histogram(data):
-    """Draws a histogram for the given list of non-negative values using BLA."""
-    if not data:
+    dx = x2 - x1
+    dy = y2 - y1
+
+    steps = max(abs(dx), abs(dy))
+
+    if steps == 0:
+        glBegin(GL_POINTS)
+        plot_pixel(x1, y1)
+        glEnd()
         return
 
-    x_min, x_max = -0.8, 0.85
-    y_min, y_max = -0.75, 0.8
+    x_increment = dx / steps
+    y_increment = dy / steps
 
-    max_val = max(data)
-    num_bars = len(data)
-    slot_width = (x_max - x_min) / num_bars
-    gap = slot_width * 0.2
-    bar_width = slot_width - gap
+    x = x1
+    y = y1
 
-    glColor3f(0.85, 0.85, 0.9)
-    draw_line_bla(x_min, y_min, x_max, y_min)  
-    draw_line_bla(x_min, y_min, x_min, y_max)  
+    glBegin(GL_POINTS)
 
-    num_ticks = 5
-    for i in range(1, num_ticks + 1):
-        ty = y_min + (i / num_ticks) * (y_max - y_min)
-        draw_line_bla(x_min - 0.025, ty, x_min, ty)
+    for i in range(steps + 1):
+        plot_pixel(round(x), round(y))
 
-    colors = [
-        (0.30, 0.85, 0.55),
-        (0.30, 0.70, 0.95),
-        (0.95, 0.75, 0.30),
-        (0.95, 0.45, 0.45),
-        (0.75, 0.50, 0.95),
+        x += x_increment
+        y += y_increment
+
+    glEnd()
+
+def plot_circle_points(xc, yc, x, y):
+
+    points = [
+        (xc + x, yc + y),
+        (xc - x, yc + y),
+        (xc + x, yc - y),
+        (xc - x, yc - y),
+        (xc + y, yc + x),
+        (xc - y, yc + x),
+        (xc + y, yc - x),
+        (xc - y, yc - x)
     ]
 
-    for i, value in enumerate(data):
-        x_left = x_min + i * slot_width + gap / 2.0
-        x_right = x_left + bar_width
-        bar_height = (value / max_val) * (y_max - y_min) if max_val > 0 else 0.0
-        y_top = y_min + bar_height
+    for px, py in points:
+        plot_pixel(px, py)
 
-        glColor3f(*colors[i % len(colors)])
-        draw_line_bla(x_left, y_min, x_left, y_top)    
-        draw_line_bla(x_left, y_top, x_right, y_top)   
-        draw_line_bla(x_right, y_top, x_right, y_min)  
 
+def midpoint_circle(xc, yc, radius):
+
+    x = 0
+    y = radius
+
+    p = 1 - radius
+
+    glBegin(GL_POINTS)
+
+    while x <= y:
+
+        plot_circle_points(xc, yc, x, y)
+
+        x += 1
+
+        if p < 0:
+            p += 2 * x + 1
+
+        else:
+            y -= 1
+            p += 2 * (x - y) + 1
+
+    glEnd()
+
+def draw_bresenham(x1, y1, x2, y2, thickness=12):
+
+    glPointSize(thickness)
+    bresenham_line(x1, y1, x2, y2)
+
+
+def draw_dda(x1, y1, x2, y2, thickness=12):
+
+    glPointSize(thickness)
+    dda_line(x1, y1, x2, y2)
+def display():
+
+    glClear(GL_COLOR_BUFFER_BIT)
+
+    glColor3f(0.0, 0.0, 0.0)
+
+    glPointSize(4)
+
+    midpoint_circle(200, 180, 145)
+    midpoint_circle(200, 180, 141)
+    midpoint_circle(200, 180, 137)
+
+    midpoint_circle(680, 180, 145)
+    midpoint_circle(680, 180, 141)
+    midpoint_circle(680, 180, 137)
+
+    draw_bresenham(300, 400, 420, 180)
+
+    draw_bresenham(420, 180, 600, 400)
+
+    draw_bresenham(300, 400, 200, 180)
+
+    draw_bresenham(200, 180, 420, 180)
+    draw_bresenham(300, 400, 600, 400)
+
+    draw_dda(600, 400, 680, 180)
+
+    draw_dda(300, 400, 330, 480, 10)
+
+    draw_dda(300, 480, 355, 460, 12)
+
+    draw_dda(355, 460, 330, 405, 12)
+
+    draw_dda(600, 400, 620, 465, 12)
+    draw_dda(620, 465, 570, 465, 12)
+
+    draw_dda(620, 465, 650, 445, 12)
+    draw_dda(650, 445, 655, 415, 12)
+    draw_dda(655, 415, 635, 400, 12)
+
+    glFlush()
+
+def init():
+
+    glClearColor(1.0, 1.0, 1.0, 1.0)
+
+    glMatrixMode(GL_PROJECTION)
+    glLoadIdentity()
+
+    gluOrtho2D(0, WIDTH, 0, HEIGHT)
+
+    glMatrixMode(GL_MODELVIEW)
+    glLoadIdentity()
 
 def main():
-    data = [15, 42, 28, 60, 35, 75, 50, 20]
 
-    if not glfw.init():
-        raise RuntimeError("Failed to initialize GLFW")
+    glutInit(sys.argv)
 
-    window = glfw.create_window(
-        WIDTH, HEIGHT, "Histogram using Bresenham Line Algorithm (Normalized)", None, None
-    )
-    if not window:
-        glfw.terminate()
-        raise RuntimeError("Failed to create GLFW window")
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB)
 
-    glfw.make_context_current(window)
-    glClearColor(0.08, 0.08, 0.12, 1.0)
-    glPointSize(2.0)
+    glutInitWindowSize(WIDTH, HEIGHT)
 
-    while not glfw.window_should_close(window):
-        glClear(GL_COLOR_BUFFER_BIT)
-        draw_histogram(data)
-        glfw.swap_buffers(window)
-        glfw.poll_events()
+    glutInitWindowPosition(100, 100)
 
-    glfw.terminate()
+    glutCreateWindow(b"Bicycle Drawing - BLA, DDA and Midpoint Circle")
+
+    init()
+
+    glutDisplayFunc(display)
+
+    glutMainLoop()
 
 
 if __name__ == "__main__":

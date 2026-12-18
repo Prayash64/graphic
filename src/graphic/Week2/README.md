@@ -1,6 +1,8 @@
-# Week 2: Rasterization Algorithms & Data Visualization in OpenGL
+# Week 2: Rasterization Algorithms in OpenGL
 
-A complete collection of five Python implementations exploring classical computer graphics rasterization algorithms and data visualization techniques inside OpenGL's **Normalized Device Coordinate (NDC) system** (`[-1.0, 1.0]`) using **GLFW** and **PyOpenGL**.
+A collection of four Python implementations exploring classical computer graphics rasterization algorithms using **Python and PyOpenGL**.
+
+The laboratory covers line drawing, circle generation, and graphical object construction using fundamental computer graphics algorithms.
 
 ## Table of Contents
 
@@ -12,35 +14,34 @@ A complete collection of five Python implementations exploring classical compute
 - [Question 1: Digital Differential Analyzer (DDA) Line Drawing Algorithm](#question-1-digital-differential-analyzer-dda-line-drawing-algorithm)
 - [Question 2: Bresenham's Line Drawing Algorithm](#question-2-bresenhams-line-drawing-algorithm)
 - [Question 3: Midpoint Circle Drawing Algorithm](#question-3-midpoint-circle-drawing-algorithm)
-- [Question 4: Histogram Using Bresenham's Line Algorithm](#question-4-histogram-using-bresenhams-line-algorithm)
-- [Question 5: Pie Chart Using OpenGL](#question-5-pie-chart-using-opengl)
+- [Question 4: Bicycle Drawing Using BLA, DDA and Midpoint Circle Algorithm](#question-4-bicycle-drawing-using-bla-dda-and-midpoint-circle-algorithm)
 - [Overall Conclusion](#overall-conclusion)
 
 ---
 
 ## Overview
 
-In OpenGL's default normalized coordinate space, the window spans from `(-1.0, -1.0)` at the bottom-left to `(1.0, 1.0)` at the top-right.
+This laboratory demonstrates the implementation of fundamental computer graphics rasterization algorithms using Python and OpenGL.
 
-Across all five exercises, classical rasterization algorithms and data visualization techniques are adapted to run directly in NDC space on an `800 × 600` window without modifying the projection matrix.
+The exercises explore different approaches to generating graphical objects, including integer-based line drawing, incremental coordinate calculations, and circle generation using symmetry.
 
 The laboratory covers:
 
 - Line drawing using the DDA algorithm.
 - Line drawing using Bresenham's algorithm.
 - Circle generation using the Midpoint Circle algorithm.
-- Histogram construction using Bresenham's Line Algorithm.
-- Pie chart visualization using OpenGL.
+- Bicycle construction using BLA, DDA, and Midpoint Circle algorithms.
+
+The programs use OpenGL for rendering and apply suitable coordinate systems and drawing techniques according to the requirements of each exercise.
 
 ## Summary Table
 
-| # | Topic | Script | Core Technique | Test Cases / Dataset |
-|---|---|---|---|---|
-| 1 | DDA Line Drawing | `question1.py` | Floating-point normalized stepping | 4 lines (gentle, steep, horizontal, vertical) |
-| 2 | Bresenham's Line | `question2.py` | Integer decision parameter in pixel space | 6 lines covering different slopes and directions |
-| 3 | Midpoint Circle | `question3.py` | Integer midpoint test and 8-way symmetry | 4 circles (concentric and off-center) |
-| 4 | Histogram (BLA) | `question4.py` | Axes, ticks, and bars built using BLA | `[15, 42, 28, 60, 35, 75, 50, 20]` |
-| 5 | Pie Chart | `question5.py` | Aspect-corrected `GL_TRIANGLE_FAN` and `GL_LINE_LOOP` | `[30, 20, 15, 25, 10]` |
+| # | Topic | Script | Core Technique |
+|---|---|---|---|
+| 1 | DDA Line Drawing | `question1.py` | Floating-point coordinate increments |
+| 2 | Bresenham's Line Drawing | `question2.py` | Integer decision parameter |
+| 3 | Midpoint Circle Drawing | `question3.py` | Integer midpoint test and eight-way symmetry |
+| 4 | Bicycle Drawing | `bicycle.py` | BLA, DDA and Midpoint Circle |
 
 ## Project Structure
 
@@ -64,13 +65,8 @@ Week2/
 │   ├── output.png
 │   └── README.md
 │
-├── Question4/
-│   ├── question4.py
-│   ├── output.png
-│   └── README.md
-│
-└── Question5/
-    ├── question5.py
+└── Question4/
+    ├── bicycle.py
     ├── output.png
     └── README.md
 ```
@@ -80,9 +76,10 @@ Week2/
 The following technologies and libraries are required to execute the laboratory programs:
 
 - **Python 3.x** – Programming language.
-- **GLFW** – Window creation and input management.
 - **PyOpenGL** – OpenGL graphics rendering.
-- **NumPy** – Numerical computations.
+- **GLFW** – Window creation for programs that use GLFW.
+- **GLUT** – Window management for programs that use GLUT.
+- **PyOpenGL_accelerate** – Optional PyOpenGL acceleration.
 
 ## How to Run
 
@@ -96,6 +93,14 @@ Using `uv`:
 uv sync
 ```
 
+For Question 4, install the required Python libraries:
+
+```bash
+uv add PyOpenGL PyOpenGL_accelerate
+```
+
+Make sure a compatible GLUT implementation is installed and available on your system for Question 4.
+
 ### 2. Run Individual Programs
 
 Execute the following commands from the repository root:
@@ -108,11 +113,9 @@ uv run python src/graphic/Week2/Question2/question2.py
 uv run python src/graphic/Week2/Question3/question3.py
 
 uv run python src/graphic/Week2/Question4/question4.py
-
-uv run python src/graphic/Week2/Question5/question5.py
 ```
 
-Each command launches the corresponding OpenGL window and displays the output of the selected algorithm or visualization.
+Each command launches the corresponding OpenGL window and displays the output of the selected algorithm or graphical implementation.
 
 ---
 
@@ -123,6 +126,7 @@ The Digital Differential Analyzer (DDA) is a fundamental line drawing algorithm 
 It calculates intermediate points using floating-point increments based on the differences between the starting and ending coordinates.
 
 **Key Concepts:**
+
 - Calculates the differences in X and Y coordinates.
 - Determines the number of steps using the maximum coordinate difference.
 - Computes incremental X and Y values.
@@ -145,6 +149,7 @@ Bresenham's Line Drawing Algorithm generates a straight line using integer arith
 Compared with DDA, Bresenham's algorithm reduces floating-point calculations and provides an efficient approach to rasterization.
 
 **Key Concepts:**
+
 - Uses an integer-based decision parameter.
 - Determines the next pixel position efficiently.
 - Supports different line slopes and directions.
@@ -167,6 +172,7 @@ The Midpoint Circle Drawing Algorithm generates a circle by evaluating a decisio
 It takes advantage of the eight-way symmetry of a circle to calculate multiple points from a single computed point.
 
 **Key Concepts:**
+
 - Uses a midpoint decision parameter.
 - Applies eight-way symmetry.
 - Reduces the number of calculations required.
@@ -182,77 +188,65 @@ It takes advantage of the eight-way symmetry of a circle to calculate multiple p
 
 ---
 
-## Question 4: Histogram Using Bresenham's Line Algorithm
+## Question 4: Bicycle Drawing Using BLA, DDA and Midpoint Circle Algorithm
 
-This exercise demonstrates histogram construction using Bresenham's Line Algorithm (BLA).
+This exercise demonstrates the construction of a complete bicycle using three classical computer graphics rasterization algorithms:
 
-The algorithm is used to draw the histogram's axes, tick marks, and individual bars, representing numerical data graphically.
+1. Bresenham's Line Algorithm (BLA).
+2. Digital Differential Analyzer (DDA).
+3. Midpoint Circle Drawing Algorithm.
 
-**Dataset:**
+The bicycle consists of two wheels, a triangular frame, a seat post, handlebars, and a front fork.
 
-```python
-data = [15, 42, 28, 60, 35, 75, 50, 20]
-```
+The algorithms are combined to construct the complete bicycle using pixel-based coordinates.
 
 **Key Concepts:**
-- Constructs histogram axes.
-- Draws individual bars using Bresenham's Line Algorithm.
-- Represents numerical values graphically.
-- Demonstrates how low-level rasterization algorithms can be used to construct data visualizations.
+
+- Uses Bresenham's Line Algorithm to draw the main straight components of the bicycle frame.
+- Uses DDA to draw the front fork, seat post, and handlebar components.
+- Uses the Midpoint Circle Drawing Algorithm to draw both bicycle wheels.
+- Applies eight-way symmetry for efficient circle generation.
+- Uses multiple concentric circles to make the wheels appear thicker.
+- Uses OpenGL points to display the generated pixels.
+- Uses GLUT and PyOpenGL for window creation and graphical rendering.
+
+**Bicycle Construction:**
+
+| Component | Drawing Algorithm |
+|---|---|
+| Rear wheel | Midpoint Circle |
+| Front wheel | Midpoint Circle |
+| Main bicycle frame | BLA |
+| Top horizontal frame | BLA |
+| Bottom frame connection | BLA |
+| Seat post | DDA |
+| Handlebar | DDA |
+| Front fork | DDA |
 
 **Implementation:** `question4.py`
 
-**Output:**
-
-![Histogram Using Bresenham's Line Algorithm Output](Question4/output.png)
-
-[View Source Code](Question4/question4.py) | [View Documentation](Question4/README.md)
-
----
-
-## Question 5: Pie Chart Using OpenGL
-
-This exercise demonstrates graphical data visualization through a pie chart using OpenGL.
-
-The circle is divided into proportional sectors based on the given dataset. OpenGL primitives such as `GL_TRIANGLE_FAN` and `GL_LINE_LOOP` are used to generate the pie chart.
-
-**Dataset:**
-
-```python
-data = [30, 20, 15, 25, 10]
-```
-
-**Key Concepts:**
-- Divides a circle into proportional sectors.
-- Uses trigonometric calculations to determine sector angles.
-- Applies aspect-ratio correction for accurate circular rendering.
-- Uses `GL_TRIANGLE_FAN` to draw filled sectors.
-- Uses `GL_LINE_LOOP` to outline the pie chart.
-
-**Implementation:** `question5.py`
+**Window Dimensions:** `900 × 600 pixels`
 
 **Output:**
 
-![Pie Chart Using OpenGL Output](Question5/output.png)
+![Bicycle Drawing Using BLA, DDA and Midpoint Circle Algorithm](Question4/output.png)
 
-[View Source Code](Question5/question5.py) | [View Documentation](Question5/README.md)
+[View Source Code](Question4/bicycle.py) | [View Documentation](Question4/README.md)
 
 ---
 
 ## Overall Conclusion
 
-Week 2 successfully demonstrates the implementation of fundamental computer graphics rasterization algorithms and data visualization techniques using Python and OpenGL.
+Week 2 successfully demonstrates the implementation of fundamental computer graphics rasterization algorithms using Python and OpenGL.
 
 The practical exercises explore the differences between the floating-point **DDA Line Drawing Algorithm** and integer-based **Bresenham's Line Drawing Algorithm**, highlighting their approaches to generating straight lines.
 
 The **Midpoint Circle Drawing Algorithm** demonstrates the importance of decision parameters and eight-way symmetry in efficiently generating circular shapes.
 
-Furthermore, constructing a **histogram** using Bresenham's Line Algorithm illustrates how fundamental rasterization techniques can be combined to create meaningful graphical representations of numerical data.
+Furthermore, constructing a **bicycle using BLA, DDA, and Midpoint Circle Drawing Algorithm** illustrates how multiple rasterization techniques can be combined to create a complete graphical object.
 
-Finally, the **pie chart implementation** demonstrates how OpenGL primitives, trigonometric calculations, and aspect-ratio correction can be combined to produce proportional graphical visualizations.
-
-Overall, these five exercises strengthen the understanding of rasterization, geometric algorithms, coordinate systems, and graphical data representation in computer graphics.
+Overall, these four exercises strengthen the understanding of rasterization, geometric algorithms, coordinate systems, line drawing, circle generation, and graphical object construction in computer graphics.
 
 ---
 
-*Computer Graphics Laboratory – Week 2 | Python, GLFW & PyOpenGL*
+*Computer Graphics Laboratory – Week 2 | Python, OpenGL, GLFW & GLUT*
